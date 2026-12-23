@@ -35,7 +35,7 @@ public partial class MainWindow : Window
 
     private void Teams_Click(object sender, RoutedEventArgs e)
     {
-        ContentView.Navigate(new TeamsPage());
+        ContentView.Navigate(new TeamsPages());
     }
 
     private void Schedule_Click(object sender, RoutedEventArgs e)

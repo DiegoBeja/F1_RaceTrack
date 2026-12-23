@@ -14,9 +14,9 @@ namespace F1App.Views;
 /// <summary>
 /// Interaction logic for MainWindow.xaml
 /// </summary>
-public partial class TeamsPage : Page
+public partial class TeamsPages : Page
 {
-    public TeamsPage()
+    public TeamsPages()
     {
         InitializeComponent();
     }
