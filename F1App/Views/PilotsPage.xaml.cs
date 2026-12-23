@@ -8,6 +8,7 @@ using System.Windows.Media;
 using System.Windows.Media.Imaging;
 using System.Windows.Navigation;
 using System.Windows.Shapes;
+using F1App.Services;
 
 namespace F1App.Views;
 
@@ -16,8 +17,19 @@ namespace F1App.Views;
 /// </summary>
 public partial class PilotsPage : Page
 {
+    private readonly OpenF1Service _f1Service = new OpenF1Service();
     public PilotsPage()
     {
         InitializeComponent();
+        Loaded += PilotsPage_Loaded;
+    }
+
+    private async void PilotsPage_Loaded(object sender, RoutedEventArgs e)
+    {
+        var drivers = await _f1Service.GetDriversAsync(9158);
+        if (drivers.Count > 0)
+        {
+            MessageBox.Show($"¡Éxito! Se cargaron {drivers.Count} pilotos. El primero es: {drivers[0].FullName} ({drivers[0].TeamName})");
+        }
     }
 }
