@@ -16,6 +16,9 @@ public class DriverDTO
 
     [JsonPropertyName("team_name")]
     public string TeamName { get; set; } = string.Empty;
+
+    [JsonPropertyName("headshot_url")]
+    public string? HeadShotUrl { get; set; } = string.Empty;
 }
 
 public class MeetingDTO
@@ -62,4 +65,5 @@ public class StandingItem
     public string Position { get; set; } = string.Empty;
     public string Name { get; set; } = string.Empty;
     public string Points { get; set; } = string.Empty;
+    public string PhotoUrl { get; set; } = string.Empty;
 }

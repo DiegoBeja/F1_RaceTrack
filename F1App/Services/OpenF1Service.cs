@@ -37,12 +37,18 @@ public class OpenF1Service
 
         var standing = await standingTask ?? [];
         var driver = (await driverTask).ToDictionary(d => d.DriverNumber, d => d.FullName);
+        var driversByNumber = (await driverTask).ToDictionary(d => d.DriverNumber);
 
-        return standing.OrderBy(s => s.PositionCurrent).Select(s => new StandingItem
+        return standing.OrderBy(s => s.PositionCurrent).Select(s =>
         {
-            Position = s.PositionCurrent.ToString(),
-            Name = driver.TryGetValue(s.DriverNumber, out var fullName) ? fullName : $"Pilot #{s.DriverNumber}",
-            Points = $"{s.PointsCurrent:0.#} PTS"
+            driversByNumber.TryGetValue(s.DriverNumber, out var driver);
+            return new StandingItem
+            {
+                Position = s.PositionCurrent.ToString(),
+                Name = driver?.FullName ?? $"Pilot #{s.DriverNumber}",
+                Points = $"{s.PointsCurrent:0.#} PTS",
+                PhotoUrl = driver?.HeadShotUrl ?? string.Empty
+            };
         }).ToList();
     }
 

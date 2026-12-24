@@ -1,4 +1,4 @@
-using System.Text;
+﻿using System.Text;
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Data;
@@ -63,15 +63,5 @@ public partial class MainWindow : Window
         };
 
         ContentView.Navigate(page);
-    }
-
-    private void Search_Click(object sender, RoutedEventArgs e)
-    {
-        // TODO: Implementar búsqueda
-    }
-
-    private void Alerts_Click(object sender, RoutedEventArgs e)
-    {
-        // TODO: Implementar alertas
     }
 }

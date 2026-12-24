@@ -43,53 +43,31 @@
                                             HorizontalAlignment="Center"
                                             VerticalAlignment="Center">
                                         <RadioButton Content="Inicio"
-                                                        GroupName="Nav"
-                                                        IsChecked="True"
-                                                        Click="Nav_Click"
-                                                        Tag="Home"
-                                                        Style="{StaticResource NavTabStyle}"/>
+                                                     GroupName="Nav"
+                                                     IsChecked="True"
+                                                     Click="Nav_Click"
+                                                     Tag="Home"
+                                                     Style="{StaticResource NavTabStyle}"/>
                                         <RadioButton Content="Pilotos"
-                                                        GroupName="Nav"
-                                                        Click="Nav_Click"
-                                                        Tag="Pilots"
-                                                        Style="{StaticResource NavTabStyle}"/>
+                                                     GroupName="Nav"
+                                                     Click="Nav_Click"
+                                                     Tag="Pilots"
+                                                     Style="{StaticResource NavTabStyle}"/>
                                         <RadioButton Content="Equipos"
-                                                        GroupName="Nav"
-                                                        Click="Nav_Click"
-                                                        Tag="Teams"
-                                                        Style="{StaticResource NavTabStyle}"/>
+                                                     GroupName="Nav"
+                                                     Click="Nav_Click"
+                                                     Tag="Teams"
+                                                     Style="{StaticResource NavTabStyle}"/>
                                         <RadioButton Content="Calendario"
-                                                        GroupName="Nav"
-                                                        Click="Nav_Click"
-                                                        Tag="Schedule"
-                                                        Style="{StaticResource NavTabStyle}"/>
+                                                     GroupName="Nav"
+                                                     Click="Nav_Click"
+                                                     Tag="Schedule"
+                                                     Style="{StaticResource NavTabStyle}"/>
                                         <RadioButton Content="Race Viewer"
-                                                        GroupName="Nav"
-                                                        Click="Nav_Click"
-                                                        Tag="RaceViewer"
-                                                        Style="{StaticResource NavTabStyle}"/>
-                                </StackPanel>
-
-                                <!-- Derecha: Acciones minimalistas -->
-                                <StackPanel Grid.Column="2"
-                                            Orientation="Horizontal"
-                                            VerticalAlignment="Center">
-                                        <Button Content="🔍"
-                                                        Click="Search_Click"
-                                                        Style="{StaticResource HeaderIconButtonStyle}"
-                                                        Margin="0,0,6,0"/>
-                                        <Button Content="🔔"
-                                                        Click="Alerts_Click"
-                                                        Style="{StaticResource HeaderIconButtonStyle}"
-                                                        Margin="0,0,10,0"/>
-                                        <Border Background="#EAE8E2"
-                                                        CornerRadius="16"
-                                                        Padding="10,5">
-                                                <TextBlock Text="Entrar"
-                                                                Foreground="#141416"
-                                                                FontSize="12.5"
-                                                                FontWeight="SemiBold"/>
-                                        </Border>
+                                                     GroupName="Nav"
+                                                     Click="Nav_Click"
+                                                     Tag="RaceViewer"
+                                                     Style="{StaticResource NavTabStyle}"/>
                                 </StackPanel>
                         </Grid>
                 </Border>
