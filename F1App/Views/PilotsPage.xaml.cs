@@ -29,7 +29,7 @@ public partial class PilotsPage : Page
         var drivers = await _f1Service.GetDriversAsync(9158);
         if (drivers.Count > 0)
         {
-            MessageBox.Show($"¡Éxito! Se cargaron {drivers.Count} pilotos. El primero es: {drivers[0].FullName} ({drivers[0].TeamName})");
+            PilotsListView.ItemsSource = drivers;
         }
     }
 }

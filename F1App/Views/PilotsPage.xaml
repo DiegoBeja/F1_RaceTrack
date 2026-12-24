@@ -5,8 +5,57 @@
       xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
       xmlns:local="clr-namespace:F1App"
       mc:Ignorable="d"
-      Title="Pilots">
-  <Grid>
-    <TextBlock Text="Pilots"/>
+      Title="PilotsPage">
+
+  <Grid Margin="20">
+    <Grid.RowDefinitions>
+      <RowDefinition Height="Auto"/>
+      <RowDefinition Height="*"/>
+    </Grid.RowDefinitions>
+
+    <TextBlock Text="Pilotos de la Sesión"
+               Foreground="White"
+               FontSize="24"
+               FontWeight="Bold"
+               Margin="0,0,0,15"/>
+
+    <!-- Aquí va la lista -->
+    <ListView x:Name="PilotsListView"
+              Grid.Row="1"
+              Background="Transparent"
+              BorderThickness="0">
+
+      <!-- Define cómo se dibuja CADA piloto en la lista -->
+      <ListView.ItemTemplate>
+        <DataTemplate>
+          <Border Background="#1F1F2B"
+                  CornerRadius="8"
+                  Padding="12"
+                  Margin="0,0,0,8"
+                  Width="400">
+            <StackPanel Orientation="Horizontal">
+              <!-- Número del piloto -->
+              <TextBlock Text="{Binding DriverNumber}"
+                         Foreground="#E10600"
+                         FontWeight="Bold"
+                         FontSize="18"
+                         Width="40"
+                         VerticalAlignment="Center"/>
+
+              <!-- Nombre y Escudería -->
+              <StackPanel>
+                <TextBlock Text="{Binding FullName}"
+                           Foreground="White"
+                           FontWeight="SemiBold"
+                           FontSize="16"/>
+                <TextBlock Text="{Binding TeamName}"
+                           Foreground="#A0A0B0"
+                           FontSize="13"/>
+              </StackPanel>
+            </StackPanel>
+          </Border>
+        </DataTemplate>
+      </ListView.ItemTemplate>
+    </ListView>
   </Grid>
 </Page>

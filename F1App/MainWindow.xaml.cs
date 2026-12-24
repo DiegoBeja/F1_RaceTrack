@@ -1,4 +1,4 @@
-﻿using System.Text;
+using System.Text;
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Data;
@@ -46,5 +46,32 @@ public partial class MainWindow : Window
     private void RaceViewer_Click(object sender, RoutedEventArgs e)
     {
         ContentView.Navigate(new RaceViewer());
+    }
+
+    private void Nav_Click(object sender, RoutedEventArgs e)
+    {
+        if (sender is not RadioButton rb || rb.Tag is not string target) return;
+
+        Page page = target switch
+        {
+            "Home" => new Views.HomePage(),
+            "Pilots" => new Views.PilotsPage(),
+            "Teams" => new Views.TeamsPages(),
+            "Schedule" => new Views.SchedulePage(),
+            "RaceViewer" => new Views.RaceViewer(),
+            _ => new Views.HomePage()
+        };
+
+        ContentView.Navigate(page);
+    }
+
+    private void Search_Click(object sender, RoutedEventArgs e)
+    {
+        // TODO: Implementar búsqueda
+    }
+
+    private void Alerts_Click(object sender, RoutedEventArgs e)
+    {
+        // TODO: Implementar alertas
     }
 }

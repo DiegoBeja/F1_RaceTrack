@@ -6,49 +6,96 @@
         xmlns:local="clr-namespace:F1App"
         mc:Ignorable="d"
         Title="F1"
-        Height="450"
-        Width="800">
-    <Grid>
-        <Grid.RowDefinitions>
-            <RowDefinition Height="Auto"/>
-            <RowDefinition Height="*"/>
-        </Grid.RowDefinitions>
+        Height="550"
+        Width="1000">
+        <Grid>
+                <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="*"/>
+                </Grid.RowDefinitions>
 
-        <Border Grid.Row="0"
-                Background="#1E1E1E"
-                Padding="15,10">
-            <StackPanel Orientation="Horizontal"
-                        HorizontalAlignment="Center">
-                <Button Content="Home"
-                        Click="Home_Click"
-                        Width="110"
-                        Height="35"
-                        Margin="5,0"/>
-                <Button Content="Pilots"
-                        Click="Pilots_Click"
-                        Width="110"
-                        Height="35"
-                        Margin="5,0"/>
-                <Button Content="Teams"
-                        Click="Teams_Click"
-                        Width="110"
-                        Height="35"
-                        Margin="5,0"/>
-                <Button Content="Schedule"
-                        Click="Schedule_Click"
-                        Width="110"
-                        Height="35"
-                        Margin="5,0"/>
-                <Button Content="Race Viewer"
-                        Click="RaceViewer_Click"
-                        Width="110"
-                        Height="35"
-                        Margin="5,0"/>
-            </StackPanel>
-        </Border>
+                <!-- Header editorial claro (3 zonas: Logo | Nav | Acciones) -->
+                <Border Grid.Row="0"
+                        Background="#F6F5F2"
+                        BorderBrush="#E5E3DD"
+                        BorderThickness="0,0,0,1"
+                        Padding="28,0"
+                        Height="64">
+                        <Grid>
+                                <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="Auto"/>
+                                        <ColumnDefinition Width="*"/>
+                                        <ColumnDefinition Width="Auto"/>
+                                </Grid.ColumnDefinitions>
 
-        <Frame Grid.Row="1"
-               x:Name="ContentView"
-               NavigationUIVisibility="Hidden"/>
-    </Grid>
+                                <!-- Izquierda: Marca F1 -->
+                                <TextBlock Grid.Column="0"
+                                           Text="F1"
+                                           FontSize="26"
+                                           FontWeight="Black"
+                                           Foreground="#141416"
+                                           VerticalAlignment="Center"
+                                           Margin="0,0,24,0"/>
+
+                                <!-- Centro: Navegación con subrayado rojo en el activo -->
+                                <StackPanel Grid.Column="1"
+                                            Orientation="Horizontal"
+                                            HorizontalAlignment="Center"
+                                            VerticalAlignment="Center">
+                                        <RadioButton Content="Inicio"
+                                                        GroupName="Nav"
+                                                        IsChecked="True"
+                                                        Click="Nav_Click"
+                                                        Tag="Home"
+                                                        Style="{StaticResource NavTabStyle}"/>
+                                        <RadioButton Content="Pilotos"
+                                                        GroupName="Nav"
+                                                        Click="Nav_Click"
+                                                        Tag="Pilots"
+                                                        Style="{StaticResource NavTabStyle}"/>
+                                        <RadioButton Content="Equipos"
+                                                        GroupName="Nav"
+                                                        Click="Nav_Click"
+                                                        Tag="Teams"
+                                                        Style="{StaticResource NavTabStyle}"/>
+                                        <RadioButton Content="Calendario"
+                                                        GroupName="Nav"
+                                                        Click="Nav_Click"
+                                                        Tag="Schedule"
+                                                        Style="{StaticResource NavTabStyle}"/>
+                                        <RadioButton Content="Race Viewer"
+                                                        GroupName="Nav"
+                                                        Click="Nav_Click"
+                                                        Tag="RaceViewer"
+                                                        Style="{StaticResource NavTabStyle}"/>
+                                </StackPanel>
+
+                                <!-- Derecha: Acciones minimalistas -->
+                                <StackPanel Grid.Column="2"
+                                            Orientation="Horizontal"
+                                            VerticalAlignment="Center">
+                                        <Button Content="🔍"
+                                                        Click="Search_Click"
+                                                        Style="{StaticResource HeaderIconButtonStyle}"
+                                                        Margin="0,0,6,0"/>
+                                        <Button Content="🔔"
+                                                        Click="Alerts_Click"
+                                                        Style="{StaticResource HeaderIconButtonStyle}"
+                                                        Margin="0,0,10,0"/>
+                                        <Border Background="#EAE8E2"
+                                                        CornerRadius="16"
+                                                        Padding="10,5">
+                                                <TextBlock Text="Entrar"
+                                                                Foreground="#141416"
+                                                                FontSize="12.5"
+                                                                FontWeight="SemiBold"/>
+                                        </Border>
+                                </StackPanel>
+                        </Grid>
+                </Border>
+
+                <Frame Grid.Row="1"
+                       x:Name="ContentView"
+                       NavigationUIVisibility="Hidden"/>
+        </Grid>
 </Window>
