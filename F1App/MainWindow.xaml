@@ -24,7 +24,7 @@
                                         Width="110"
                                         Height="35"
                                         Margin="5,0"/>
-                                <Button Content="Pilot"
+                                <Button Content="Pilots"
                                         Click="Pilots_Click"
                                         Width="110"
                                         Height="35"
