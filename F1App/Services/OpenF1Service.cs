@@ -1,6 +1,6 @@
 using System;
 using System.Net.Http;
-using F1App.Models;
+using F1App.Models.Dtos;
 
 namespace F1App.Services;
 
