@@ -1,7 +1,7 @@
 using System;
 using System.Text.Json.Serialization;
 
-namespace F1App.Models;
+namespace F1App.Models.Dtos;
 
 public class DriverDTO
 {
