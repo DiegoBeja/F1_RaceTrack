@@ -90,6 +90,7 @@
                                     <Grid>
                                         <Grid.ColumnDefinitions>
                                             <ColumnDefinition Width="36"/>
+                                            <ColumnDefinition Width="34"/>
                                             <ColumnDefinition Width="*"/>
                                             <ColumnDefinition Width="Auto"/>
                                         </Grid.ColumnDefinitions>
@@ -97,10 +98,18 @@
                                                    Text="{Binding Position}"
                                                    Foreground="#E10600"
                                                    FontWeight="Bold"/>
-                                        <TextBlock Grid.Column="1"
+                                        <Ellipse Grid.Column="1"
+                                                 Width="24"
+                                                 Height="24">
+                                            <Ellipse.Fill>
+                                                <ImageBrush ImageSource="{Binding PhotoUrl}"
+                                                            Stretch="UniformToFill"/>
+                                            </Ellipse.Fill>
+                                        </Ellipse>
+                                        <TextBlock Grid.Column="2"
                                                    Text="{Binding Name}"
                                                    Foreground="#141416"/>
-                                        <TextBlock Grid.Column="2"
+                                        <TextBlock Grid.Column="3"
                                                    Text="{Binding Points}"
                                                    Foreground="#5C5C66"
                                                    FontWeight="SemiBold"/>
