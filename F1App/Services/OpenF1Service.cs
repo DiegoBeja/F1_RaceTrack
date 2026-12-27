@@ -1,10 +1,12 @@
 using System;
 using System.Net.Http;
 using F1App.Models.Dtos;
+using System.Net.Http.Json;
+using F1App.Services.Interfaces;
 
 namespace F1App.Services;
 
-public class OpenF1Service
+public class OpenF1Service : IOpenF1Service
 {
     private readonly HttpClient _http;
 
@@ -36,7 +38,6 @@ public class OpenF1Service
         await Task.WhenAll(standingTask, driverTask);
 
         var standing = await standingTask ?? [];
-        var driver = (await driverTask).ToDictionary(d => d.DriverNumber, d => d.FullName);
         var driversByNumber = (await driverTask).ToDictionary(d => d.DriverNumber);
 
         return standing.OrderBy(s => s.PositionCurrent).Select(s =>

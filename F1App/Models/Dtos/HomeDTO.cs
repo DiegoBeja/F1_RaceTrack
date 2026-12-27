@@ -65,5 +65,5 @@ public class StandingItem
     public string Position { get; set; } = string.Empty;
     public string Name { get; set; } = string.Empty;
     public string Points { get; set; } = string.Empty;
-    public string PhotoUrl { get; set; } = string.Empty;
+    public string? PhotoUrl { get; set; } = string.Empty;
 }
