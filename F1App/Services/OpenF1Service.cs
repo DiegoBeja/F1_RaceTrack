@@ -10,12 +10,9 @@ public class OpenF1Service : IOpenF1Service
 {
     private readonly HttpClient _http;
 
-    public OpenF1Service()
+    public OpenF1Service(HttpClient httpClient)
     {
-        _http = new HttpClient
-        {
-            BaseAddress = new Uri("https://api.openf1.org/v1/")
-        };
+        _http = httpClient;
     }
 
     public async Task<List<DriverDTO>> GetDriversAsync(int sessionKey)
