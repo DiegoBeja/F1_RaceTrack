@@ -9,6 +9,7 @@ using System.Windows.Media.Imaging;
 using System.Windows.Navigation;
 using System.Windows.Shapes;
 using F1App.Services;
+using F1App.ViewModels;
 
 namespace F1App.Views;
 
@@ -17,19 +18,9 @@ namespace F1App.Views;
 /// </summary>
 public partial class PilotsPage : Page
 {
-    private readonly OpenF1Service _f1Service = new OpenF1Service();
+
     public PilotsPage()
     {
-        InitializeComponent();
-        Loaded += PilotsPage_Loaded;
     }
 
-    private async void PilotsPage_Loaded(object sender, RoutedEventArgs e)
-    {
-        var drivers = await _f1Service.GetDriversAsync(9158);
-        if (drivers.Count > 0)
-        {
-            PilotsListView.ItemsSource = drivers;
-        }
-    }
 }

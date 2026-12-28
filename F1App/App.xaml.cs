@@ -1,11 +1,8 @@
-﻿using System;
-using System.Configuration;
-using System.Data;
-using System.Windows;
+﻿using System.Windows;
 using Microsoft.Extensions.DependencyInjection;
-using Microsoft.Extensions.Http;
 using F1App.Services.Interfaces;
 using F1App.Services;
+using F1App.ViewModels;
 
 namespace F1App;
 
@@ -16,6 +13,7 @@ public partial class App : Application
     public App()
     {
         var services = new ServiceCollection();
+        services.AddTransient<HomeViewModel>();
         services.AddHttpClient<IOpenF1Service, OpenF1Service>(client =>
         {
             client.BaseAddress = new Uri("https://api.openf1.org/v1/");
