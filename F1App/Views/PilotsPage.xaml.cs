@@ -1,26 +1,23 @@
-using System.Text;
 using System.Windows;
 using System.Windows.Controls;
-using System.Windows.Data;
-using System.Windows.Documents;
-using System.Windows.Input;
-using System.Windows.Media;
-using System.Windows.Media.Imaging;
-using System.Windows.Navigation;
-using System.Windows.Shapes;
-using F1App.Services;
 using F1App.ViewModels;
+using Microsoft.Extensions.DependencyInjection;
 
 namespace F1App.Views;
 
-/// <summary>
-/// Interaction logic for MainWindow.xaml
-/// </summary>
 public partial class PilotsPage : Page
 {
-
+    private readonly PilotsViewModel _viewModel;
     public PilotsPage()
     {
+        InitializeComponent();
+        _viewModel = ((App)Application.Current).Services.GetRequiredService<PilotsViewModel>();
+        DataContext = _viewModel;
+        Loaded += PilotsPage_Loaded;
     }
 
+    private async void PilotsPage_Loaded(object sender, RoutedEventArgs e)
+    {
+        await _viewModel.LoadAsync(9158);
+    }
 }
