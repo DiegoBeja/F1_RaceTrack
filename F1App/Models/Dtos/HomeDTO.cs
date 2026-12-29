@@ -29,12 +29,34 @@ public class MeetingDTO
     [JsonPropertyName("meeting_name")]
     public string MeetingName { get; set; } = string.Empty;
 
+    [JsonPropertyName("meeting_official_name")]
+    public string MeetingOfficialName { get; set; } = string.Empty;
+
+    [JsonPropertyName("location")]
+    public string Location { get; set; } = string.Empty;
+
+    [JsonPropertyName("country_name")]
+    public string CountryName { get; set; } = string.Empty;
+
+    [JsonPropertyName("country_flag")]
+    public string CountryFlag { get; set; } = string.Empty;
+
     [JsonPropertyName("circuit_short_name")]
     public string CircuitShortName { get; set; } = string.Empty;
 
+    [JsonPropertyName("circuit_image")]
+    public string CircuitImage { get; set; } = string.Empty;
+
     [JsonPropertyName("date_start")]
     public DateTime DateStart { get; set; }
+
+    [JsonPropertyName("date_end")]
+    public DateTime DateEnd { get; set; }
+
+    [JsonPropertyName("is_cancelled")]
+    public bool IsCancelled { get; set; }
 }
+
 
 public class DriverChampionshipDTO
 {

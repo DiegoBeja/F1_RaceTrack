@@ -29,8 +29,10 @@ public class PilotsViewModel : BaseViewModel
         set { _errorMessage = value; OnPropertyChanged(); }
     }
 
-    public async Task LoadAsync(int sessionKey = 9158)
+    public async Task LoadAsync(int sessionKey = 9839)
     {
+        IsLoading = true;
+        ErrorMessage = null;
         try
         {
             var drivers = await _openF1Service.GetDriversAsync(sessionKey);

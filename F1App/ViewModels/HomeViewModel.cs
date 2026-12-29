@@ -79,7 +79,7 @@ public class HomeViewModel : BaseViewModel
 
         try
         {
-            var nextRace = await _openF1Service.GetNextRaceAsync(2026);
+            var nextRace = await _openF1Service.GetNextRaceAsync(2027);
             if (nextRace != null)
             {
                 NextRaceName = nextRace.MeetingName;

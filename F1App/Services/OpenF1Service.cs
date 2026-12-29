@@ -60,4 +60,10 @@ public class OpenF1Service : IOpenF1Service
             Points = $"{s.PointsCurrent:0.#} PTS"
         }).ToList();
     }
+
+    public async Task<List<MeetingDTO>> GetScheduleAsync(int year)
+    {
+        var meetings = await _http.GetFromJsonAsync<List<MeetingDTO>>($"meetings?year={year}") ?? [];
+        return meetings;
+    }
 }
