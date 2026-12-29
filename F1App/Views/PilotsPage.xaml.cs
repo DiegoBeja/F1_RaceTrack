@@ -18,6 +18,6 @@ public partial class PilotsPage : Page
 
     private async void PilotsPage_Loaded(object sender, RoutedEventArgs e)
     {
-        await _viewModel.LoadAsync(9158);
+        await _viewModel.LoadAsync();
     }
 }

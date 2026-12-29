@@ -3,10 +3,336 @@
       xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
       xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
       xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
-      xmlns:local="clr-namespace:F1App"
       mc:Ignorable="d"
       Title="Schedule">
-    <Grid>
-        <TextBlock Text="Schedule"/>
+    <Page.Resources>
+        <BooleanToVisibilityConverter x:Key="BoolToVisibility"/>
+    </Page.Resources>
+
+    <Grid Background="#F6F5F2">
+        <Grid Margin="24">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="*"/>
+            </Grid.RowDefinitions>
+
+            <!-- Header -->
+            <StackPanel Grid.Row="0"
+                        Margin="0,0,0,18">
+                <TextBlock Text="Schedule"
+                           Foreground="#141416"
+                           FontSize="24"
+                           FontWeight="Bold"/>
+                <TextBlock Text="Formula 1 Season"
+                           Foreground="#6A6A75"
+                           FontSize="13"
+                           Margin="0,2,0,0"/>
+            </StackPanel>
+
+            <!-- Error banner -->
+            <Border Grid.Row="1"
+                    Background="#FDECEC"
+                    BorderBrush="#F2B8B5"
+                    BorderThickness="1"
+                    CornerRadius="10"
+                    Padding="14,10"
+                    Margin="0,0,0,16">
+                <Border.Style>
+                    <Style TargetType="Border">
+                        <Setter Property="Visibility" Value="Visible"/>
+                        <Style.Triggers>
+                            <DataTrigger Binding="{Binding ErrorMessage}" Value="{x:Null}">
+                                <Setter Property="Visibility" Value="Collapsed"/>
+                            </DataTrigger>
+                            <DataTrigger Binding="{Binding ErrorMessage}" Value="">
+                                <Setter Property="Visibility" Value="Collapsed"/>
+                            </DataTrigger>
+                        </Style.Triggers>
+                    </Style>
+                </Border.Style>
+                <TextBlock Text="{Binding ErrorMessage}"
+                           Foreground="#E10600"
+                           FontSize="13"
+                           FontWeight="SemiBold"/>
+            </Border>
+
+            <!-- Cards grid -->
+            <ScrollViewer x:Name="CardsScrollViewer"
+                          Grid.Row="2"
+                          VerticalScrollBarVisibility="Auto"
+                          HorizontalScrollBarVisibility="Disabled"
+                          SizeChanged="CardsScrollViewer_SizeChanged">
+                <ItemsControl ItemsSource="{Binding Schedule}"
+                              Margin="-8,0,-8,0">
+                    <ItemsControl.ItemsPanel>
+                        <ItemsPanelTemplate>
+                            <UniformGrid Columns="3"
+                                         Loaded="CardsPanel_Loaded"/>
+                        </ItemsPanelTemplate>
+                    </ItemsControl.ItemsPanel>
+
+                    <ItemsControl.ItemTemplate>
+                        <DataTemplate>
+                            <Border x:Name="CardBorder"
+                                    Margin="8"
+                                    BorderThickness="1"
+                                    CornerRadius="12"
+                                    Padding="18">
+                                <Border.Style>
+                                    <Style TargetType="Border">
+                                        <Setter Property="Background" Value="#FFFFFF"/>
+                                        <Setter Property="BorderBrush" Value="#E5E3DD"/>
+                                        <Setter Property="Opacity" Value="1"/>
+                                    </Style>
+                                </Border.Style>
+
+                                <Grid>
+                                    <Grid.RowDefinitions>
+                                        <RowDefinition Height="Auto"/>
+                                        <RowDefinition Height="Auto"/>
+                                        <RowDefinition Height="Auto"/>
+                                        <RowDefinition Height="Auto"/>
+                                        <RowDefinition Height="Auto"/>
+                                        <RowDefinition Height="Auto"/>
+                                        <RowDefinition Height="Auto"/>
+                                    </Grid.RowDefinitions>
+
+                                    <!-- Status badge (IsCancelled) -->
+                                    <Border x:Name="StatusBadge"
+                                            Grid.Row="0"
+                                            HorizontalAlignment="Left"
+                                            CornerRadius="6"
+                                            Padding="8,3">
+                                        <Border.Style>
+                                            <Style TargetType="Border">
+                                                <Setter Property="Background" Value="#F0EFEA"/>
+                                            </Style>
+                                        </Border.Style>
+                                        <TextBlock x:Name="StatusText"
+                                                   FontSize="10.5"
+                                                   FontWeight="Bold">
+                                            <TextBlock.Style>
+                                                <Style TargetType="TextBlock">
+                                                    <Setter Property="Text" Value="SCHEDULED"/>
+                                                    <Setter Property="Foreground" Value="#5C5C66"/>
+                                                </Style>
+                                            </TextBlock.Style>
+                                        </TextBlock>
+                                    </Border>
+
+                                    <!-- Circuit image -->
+                                    <Border Grid.Row="1"
+                                            Height="110"
+                                            Background="#F6F5F2"
+                                            BorderBrush="#F0EFEA"
+                                            BorderThickness="1"
+                                            CornerRadius="8"
+                                            Padding="10"
+                                            Margin="0,12,0,12">
+                                        <Grid>
+                                            <Image x:Name="CircuitImg"
+                                                   Source="{Binding CircuitImage, TargetNullValue={x:Null}}"
+                                                   Stretch="Uniform"
+                                                   RenderOptions.BitmapScalingMode="HighQuality"
+                                                   HorizontalAlignment="Center"
+                                                   VerticalAlignment="Center">
+                                                <Image.Style>
+                                                    <Style TargetType="Image">
+                                                        <Setter Property="Visibility" Value="Visible"/>
+                                                    </Style>
+                                                </Image.Style>
+                                            </Image>
+                                            <TextBlock x:Name="NoCircuitImageText"
+                                                       Text="No circuit image"
+                                                       Foreground="#6A6A75"
+                                                       FontSize="11.5"
+                                                       HorizontalAlignment="Center"
+                                                       VerticalAlignment="Center">
+                                                <TextBlock.Style>
+                                                    <Style TargetType="TextBlock">
+                                                        <Setter Property="Visibility" Value="Collapsed"/>
+                                                    </Style>
+                                                </TextBlock.Style>
+                                            </TextBlock>
+                                        </Grid>
+                                    </Border>
+
+                                    <!-- Meeting name and official name -->
+                                    <StackPanel Grid.Row="2">
+                                        <TextBlock Text="{Binding MeetingName}"
+                                                   Foreground="#141416"
+                                                   FontSize="17"
+                                                   FontWeight="Bold"
+                                                   TextWrapping="Wrap"/>
+                                        <TextBlock Text="{Binding MeetingOfficialName}"
+                                                   Foreground="#6A6A75"
+                                                   FontSize="11.5"
+                                                   TextWrapping="Wrap"
+                                                   MinHeight="32"
+                                                   Margin="0,4,0,0"/>
+                                    </StackPanel>
+
+                                    <!-- Divider -->
+                                    <Border Grid.Row="3"
+                                            Height="1"
+                                            Background="#F0EFEA"
+                                            Margin="0,12,0,12"/>
+
+                                    <!-- Flag, Country and Location -->
+                                    <Grid Grid.Row="4">
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="Auto"/>
+                                            <ColumnDefinition Width="*"/>
+                                        </Grid.ColumnDefinitions>
+
+                                        <Border x:Name="FlagBorder"
+                                                Grid.Column="0"
+                                                BorderBrush="#E5E3DD"
+                                                BorderThickness="1"
+                                                CornerRadius="2"
+                                                Margin="0,0,10,0"
+                                                VerticalAlignment="Center"
+                                                HorizontalAlignment="Left"
+                                                Background="#FFFFFF">
+                                            <Border.Style>
+                                                <Style TargetType="Border">
+                                                    <Setter Property="Visibility" Value="Visible"/>
+                                                </Style>
+                                            </Border.Style>
+                                            <Image Source="{Binding CountryFlag, TargetNullValue={x:Null}}"
+                                                   Height="20"
+                                                   MaxWidth="36"
+                                                   Stretch="Uniform"
+                                                   RenderOptions.BitmapScalingMode="HighQuality"/>
+                                        </Border>
+
+                                        <StackPanel Grid.Column="1"
+                                                    VerticalAlignment="Center">
+                                            <TextBlock Text="{Binding CountryName}"
+                                                       Foreground="#141416"
+                                                       FontSize="13"
+                                                       FontWeight="SemiBold"
+                                                       TextTrimming="CharacterEllipsis"/>
+                                            <TextBlock Text="{Binding Location}"
+                                                       Foreground="#6A6A75"
+                                                       FontSize="12"
+                                                       TextTrimming="CharacterEllipsis"/>
+                                        </StackPanel>
+                                    </Grid>
+
+                                    <!-- Circuit -->
+                                    <StackPanel Grid.Row="5"
+                                                Margin="0,12,0,0">
+                                        <TextBlock Text="CIRCUIT"
+                                                   Foreground="#E10600"
+                                                   FontSize="10"
+                                                   FontWeight="Bold"/>
+                                        <TextBlock Text="{Binding CircuitShortName}"
+                                                   Foreground="#3A3A42"
+                                                   FontSize="13"
+                                                   FontWeight="SemiBold"
+                                                   TextTrimming="CharacterEllipsis"
+                                                   Margin="0,2,0,0"/>
+                                    </StackPanel>
+
+                                    <!-- Start and End dates -->
+                                    <Border Grid.Row="6"
+                                            Background="#F6F5F2"
+                                            BorderBrush="#F0EFEA"
+                                            BorderThickness="1"
+                                            CornerRadius="8"
+                                            Padding="10,8"
+                                            Margin="0,12,0,0">
+                                        <Grid>
+                                            <Grid.ColumnDefinitions>
+                                                <ColumnDefinition Width="*"/>
+                                                <ColumnDefinition Width="1"/>
+                                                <ColumnDefinition Width="*"/>
+                                            </Grid.ColumnDefinitions>
+
+                                            <StackPanel Grid.Column="0"
+                                                        Margin="0,0,8,0">
+                                                <TextBlock Text="START"
+                                                           Foreground="#6A6A75"
+                                                           FontSize="9.5"
+                                                           FontWeight="Bold"/>
+                                                <TextBlock Text="{Binding DateStart, StringFormat='dd MMM yyyy'}"
+                                                           Foreground="#141416"
+                                                           FontSize="12"
+                                                           FontWeight="SemiBold"
+                                                           Margin="0,2,0,0"/>
+                                                <TextBlock Text="{Binding DateStart, StringFormat='HH:mm'}"
+                                                           Foreground="#5C5C66"
+                                                           FontSize="11"/>
+                                            </StackPanel>
+
+                                            <Border Grid.Column="1"
+                                                    Background="#E5E3DD"/>
+
+                                            <StackPanel Grid.Column="2"
+                                                        Margin="10,0,0,0">
+                                                <TextBlock Text="END"
+                                                           Foreground="#6A6A75"
+                                                           FontSize="9.5"
+                                                           FontWeight="Bold"/>
+                                                <TextBlock Text="{Binding DateEnd, StringFormat='dd MMM yyyy'}"
+                                                           Foreground="#141416"
+                                                           FontSize="12"
+                                                           FontWeight="SemiBold"
+                                                           Margin="0,2,0,0"/>
+                                                <TextBlock Text="{Binding DateEnd, StringFormat='HH:mm'}"
+                                                           Foreground="#5C5C66"
+                                                           FontSize="11"/>
+                                            </StackPanel>
+                                        </Grid>
+                                    </Border>
+                                </Grid>
+                            </Border>
+
+                            <DataTemplate.Triggers>
+                                <DataTrigger Binding="{Binding IsCancelled}" Value="True">
+                                    <Setter TargetName="CardBorder" Property="BorderBrush" Value="#F2B8B5"/>
+                                    <Setter TargetName="CardBorder" Property="Opacity" Value="0.82"/>
+                                    <Setter TargetName="StatusBadge" Property="Background" Value="#FDECEC"/>
+                                    <Setter TargetName="StatusText" Property="Text" Value="CANCELLED"/>
+                                    <Setter TargetName="StatusText" Property="Foreground" Value="#E10600"/>
+                                </DataTrigger>
+                                <DataTrigger Binding="{Binding CircuitImage}" Value="">
+                                    <Setter TargetName="CircuitImg" Property="Visibility" Value="Collapsed"/>
+                                    <Setter TargetName="NoCircuitImageText" Property="Visibility" Value="Visible"/>
+                                </DataTrigger>
+                                <DataTrigger Binding="{Binding CircuitImage}" Value="{x:Null}">
+                                    <Setter TargetName="CircuitImg" Property="Visibility" Value="Collapsed"/>
+                                    <Setter TargetName="NoCircuitImageText" Property="Visibility" Value="Visible"/>
+                                </DataTrigger>
+                                <DataTrigger Binding="{Binding CountryFlag}" Value="">
+                                    <Setter TargetName="FlagBorder" Property="Visibility" Value="Collapsed"/>
+                                </DataTrigger>
+                                <DataTrigger Binding="{Binding CountryFlag}" Value="{x:Null}">
+                                    <Setter TargetName="FlagBorder" Property="Visibility" Value="Collapsed"/>
+                                </DataTrigger>
+                            </DataTemplate.Triggers>
+                        </DataTemplate>
+                    </ItemsControl.ItemTemplate>
+                </ItemsControl>
+            </ScrollViewer>
+
+            <!-- Loading indicator -->
+            <Border Grid.Row="2"
+                    Background="#FFFFFF"
+                    BorderBrush="#E5E3DD"
+                    BorderThickness="1"
+                    CornerRadius="12"
+                    Padding="24,14"
+                    HorizontalAlignment="Center"
+                    VerticalAlignment="Center"
+                    Visibility="{Binding IsLoading, Converter={StaticResource BoolToVisibility}}">
+                <TextBlock Text="Loading schedule..."
+                           Foreground="#5C5C66"
+                           FontSize="14"
+                           FontWeight="SemiBold"/>
+            </Border>
+        </Grid>
     </Grid>
 </Page>
