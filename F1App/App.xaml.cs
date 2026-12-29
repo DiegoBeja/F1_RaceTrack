@@ -16,6 +16,7 @@ public partial class App : Application
         services.AddTransient<HomeViewModel>();
         services.AddTransient<PilotsViewModel>();
         services.AddTransient<ScheduleViewModel>();
+        services.AddTransient<TeamsViewModel>();
         services.AddHttpClient<IOpenF1Service, OpenF1Service>(client =>
         {
             client.BaseAddress = new Uri("https://api.openf1.org/v1/");
