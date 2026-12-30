@@ -88,7 +88,7 @@ public class HomeViewModel : BaseViewModel
             }
             else
             {
-                NextRaceName = "Season finished";
+                NextRaceName = "Seasson finished";
                 NextCircuit = "No upcoming races this year";
                 NextDate = "-";
             }
