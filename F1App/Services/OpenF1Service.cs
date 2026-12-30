@@ -66,4 +66,10 @@ public class OpenF1Service : IOpenF1Service
         var meetings = await _http.GetFromJsonAsync<List<MeetingDTO>>($"meetings?year={year}") ?? [];
         return meetings;
     }
+
+    public async Task<List<TeamChampionshipDTO>> GetTeamsAsync(int raceSessionKey)
+    {
+        var teams = await _http.GetFromJsonAsync<List<TeamChampionshipDTO>>($"championship_teams?session_key={raceSessionKey}") ?? [];
+        return teams;
+    }
 }
